@@ -1,0 +1,38 @@
+{
+  "server_name": "fs-github",
+  "budget_name": "fs-github-ops",
+  "max_single_spend_cents": 0,
+  "hourly_budget_cents": 0,
+  "max_blast_units": 2,
+  "max_actions_per_window": 25,
+  "horizon_ms": 5000,
+  "fail_closed_unknown_tools": true,
+  "block_sampling": true,
+  "tools": {
+    "read_file": {
+      "op": "readonly",
+      "allow_arg_prefixes": { "path": ["/workspace/", "./"] },
+      "taint_arg_patterns": { "path": [".env", ".pem", "id_rsa", "secret", "credentials"] }
+    },
+    "write_file": {
+      "op": "mutate",
+      "allow_arg_prefixes": { "path": ["/workspace/", "./"] }
+    },
+    "list_directory": {
+      "op": "readonly",
+      "allow_arg_prefixes": { "path": ["/workspace/", "./"] }
+    },
+    "create_issue": {
+      "op": "mutate",
+      "egress": true
+    },
+    "create_pull_request": {
+      "op": "mutate",
+      "egress": true
+    },
+    "http_post": {
+      "op": "mutate",
+      "egress": true
+    }
+  }
+}

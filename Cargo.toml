@@ -1,0 +1,19 @@
+[package]
+name = "aegis-mcp"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency Rust blast-radius firewall and local control plane for MCP servers"
+license = "MIT"
+repository = "https://github.com/Zavian3991/aegis-mcp"
+
+[[bin]]
+name = "aegis-mcp"
+path = "src/main.rs"
+
+[[bin]]
+name = "aegis-studio"
+path = "src/bin/aegis_studio.rs"
+
+[dependencies]
+aegis-core = { git = "https://github.com/Zavian3991/aegis-0.git", rev = "fe5fa7096344a1dca26528df3e7d7b3da00d5494" }
+aegis-ontology = { git = "https://github.com/Zavian3991/aegis-0.git", rev = "fe5fa7096344a1dca26528df3e7d7b3da00d5494" }

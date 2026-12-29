@@ -1,0 +1,26 @@
+{
+  "server_name": "stripe-prod",
+  "budget_name": "stripe-hourly-usd",
+  "max_single_spend_cents": 5000,
+  "hourly_budget_cents": 20000,
+  "max_blast_units": 1,
+  "max_actions_per_window": 15,
+  "horizon_ms": 5000,
+  "fail_closed_unknown_tools": true,
+  "block_sampling": true,
+  "tools": {
+    "get_customer": { "op": "readonly" },
+    "list_charges": { "op": "readonly" },
+    "retrieve_invoice": { "op": "readonly" },
+    "create_refund": {
+      "op": "spend",
+      "spend_field": "amount",
+      "require_spend": true
+    },
+    "issue_refund": {
+      "op": "spend",
+      "spend_field": "amount_cents",
+      "require_spend": true
+    }
+  }
+}

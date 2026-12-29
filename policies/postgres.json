@@ -1,0 +1,28 @@
+{
+  "server_name": "postgres-prod",
+  "budget_name": "postgres-window",
+  "max_single_spend_cents": 0,
+  "hourly_budget_cents": 0,
+  "max_blast_units": 1,
+  "max_actions_per_window": 30,
+  "horizon_ms": 5000,
+  "fail_closed_unknown_tools": true,
+  "block_sampling": true,
+  "tools": {
+    "query": {
+      "op": "readonly",
+      "deny_arg_patterns": {
+        "sql": ["DROP ", "TRUNCATE ", "ALTER ", "GRANT ", "REVOKE ", "DELETE FROM", "UPDATE "]
+      }
+    },
+    "list_tables": {
+      "op": "readonly"
+    },
+    "describe_table": {
+      "op": "readonly"
+    },
+    "rollback_migration": {
+      "op": "rollback"
+    }
+  }
+}
